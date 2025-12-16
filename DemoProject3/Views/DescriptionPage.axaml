@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DemoProject3.DescriptionPage">
+  <Grid>
+	  <Grid.RowDefinitions>
+		  <RowDefinition/>
+		  <RowDefinition/>
+		  <RowDefinition/>
+		  <RowDefinition/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+		  <ColumnDefinition Width="4*"/>
+		  <ColumnDefinition Width="5*"/>
+		  <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+
+	  <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding Name}" FontSize="50" HorizontalAlignment="Center"/>
+	  <Button Grid.Row="0" Grid.Column="2" Content="X" Command="{Binding BackCommand}"/>
+
+	  <Label Grid.Row="1" Grid.Column="0" Content="Email:"/>
+	  <Label Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Content="{Binding Email}"/>
+
+	  <Label Grid.Row="2" Grid.Column="0" Content="Age:"/>
+	  <Label Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Content="{Binding Age}"/>
+
+	  <Label Grid.Row="3" Grid.Column="0" Content="Job:"/>
+	  <Label Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Content="{Binding Job}"/>
+
+  </Grid>
+</UserControl>

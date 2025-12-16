@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:demoproject3="using:DemoProject3"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DemoProject3.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DemoProject3.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <Grid>
+	  <Grid.RowDefinitions>
+		  <RowDefinition Height="Auto"/>
+		  <RowDefinition/>
+		  <RowDefinition/>
+		  <RowDefinition/>
+		  <RowDefinition/>
+		  <RowDefinition/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+		  <ColumnDefinition />
+		  <ColumnDefinition Width="2*"/>
+		  <ColumnDefinition Width="2*"/>
+      </Grid.ColumnDefinitions>
+
+       <Menu Grid.Row="0" Grid.Column="0">
+		  <MenuItem Header="File">
+			  <MenuItem Header="Save" Command="{Binding SaveCommand}"/>
+				  <Separator/>
+              <MenuItem Header="Load" Command="{Binding LoadCommand}"/>
+              </MenuItem>
+      </Menu>
+
+      <Label Grid.Row="1" Grid.Column="0" Content="Name:" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding NameInput}" VerticalAlignment="Center"/>
+
+      <Label Grid.Row="2" Grid.Column="0" Content="Email:" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding EmailInput}" VerticalAlignment="Center"/>
+
+      <Label Grid.Row="3" Grid.Column="0" Content="Age:" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding AgeInput}" VerticalAlignment="Center"/>
+
+      <Label Grid.Row="4" Grid.Column="0" Content="Job:" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding JobInput}" VerticalAlignment="Center"/>
+
+      <Button Grid.Row="5" Grid.Column="0" Content="Add" Command="{Binding AddPersonCommand}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+      <ScrollViewer Grid.Row="1" Grid.Column="2" Grid.RowSpan="4">
+		  <StackPanel>
+			  <ItemsControl ItemsSource="{Binding People}">
+				  <ItemsControl.ItemTemplate>
+					  <DataTemplate>
+						  <demoproject3:PersonCard/>
+                      </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+              </ItemsControl>
+          </StackPanel>
+      </ScrollViewer>
+
+     
+
+      
+
+  </Grid>
+</UserControl>
